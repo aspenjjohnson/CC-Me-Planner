@@ -1,20 +1,9 @@
-import { SignIn } from "@clerk/clerk-react";
-import IllinoisLogo from '../assets/logos/Illinois Full Color Logo.png';
+import { SignIn } from '@clerk/clerk-react';
 
 export default function SignInPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <SignIn 
-        appearance={{
-            layout: {
-                logoImageUrl: IllinoisLogo,
-                showOptionalFields: false,
-                logoLinkUrl: "/logo",
-            }
-            
-        }}
-        signUpUrl="/sign-up"
-      />
-    </div>
+    <main className="flex min-h-screen items-center justify-center bg-secondary px-4">
+      <SignIn />
+    </main>
   );
-} 
+}

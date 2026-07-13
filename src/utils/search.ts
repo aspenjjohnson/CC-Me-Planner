@@ -90,9 +90,11 @@ export async function searchCoursesHelper(query: string, page = 1, limit = 50, s
         }));
 
         // Sort the results to match the original search ranking
-        const sortedResults = courseIds.map(id => 
-            processedData?.find(course => course.id === id)
-        ).filter(Boolean);
+        const sortedResults = courseIds
+            .map(id => processedData?.find(course => course.id === id))
+            .filter(
+                (course): course is NonNullable<typeof course> => course !== undefined
+            );
 
         // console.log('Final results:', {
         //     sortedResultsCount: sortedResults.length,

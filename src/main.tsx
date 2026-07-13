@@ -21,7 +21,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       appearance={{
         baseTheme: window.matchMedia('(prefers-color-scheme: dark)').matches ? dark : undefined,
         variables: {
-          colorPrimary: '#E84A27',
+          colorPrimary: '#0F766E',
           colorTextOnPrimaryBackground: '#FFFFFF',
         }
       }}

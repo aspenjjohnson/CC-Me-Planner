@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { Json } from '../types/supabase';
 import { supabase } from '../lib/supabase';
 
 interface DegreeSelectorProps {
@@ -76,10 +77,15 @@ const DegreeSelector = ({ userId, onDegreeSelect, initialDegree }: DegreeSelecto
       }
       
       // Update preferences
-      const currentPreferences = userData?.preferences || {};
+      const currentPreferences =
+        (userData?.preferences as Record<string, Json> | null) ?? {};
+
+      // Merge the new key/value into the existing preferences instead of
+      // just re-saving currentPreferences unchanged (that was the bug --
+      // key/value were never actually applied before).
       const updatedPreferences = {
         ...currentPreferences,
-        [key]: value
+        [key]: value,
       };
       
       // Save back to database

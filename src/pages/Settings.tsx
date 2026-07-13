@@ -1,4 +1,5 @@
 import Profile from '../components/Profile';
+import type { Json } from '../types/supabase';
 import { useState, useRef, useEffect } from 'react';
 import { CourseExporter } from '../utils/CourseExporter';
 import { CourseImporter } from '../utils/CourseImporter';
@@ -293,18 +294,21 @@ const Settings = ({ semestersData = {}, setSemestersData, userPreferences }: Set
     if (userId) {
       // Get current preferences first
       getUserPreferences(userId).then(currentPreferences => {
-        const updatedPreferences = {
-          ...currentPreferences,
-          selectedDegree: degree
-        };
-        
-        // Update preferences in the database
-        updateUserPreferences(userId, updatedPreferences).catch(error => {
-          console.error('Error saving degree preference:', error);
-        });
-      }).catch(error => {
-        console.error('Error getting current preferences:', error);
+      const safeCurrentPreferences =
+        (currentPreferences as Record<string, Json> | null) ?? {};
+
+      const updatedPreferences = {
+        ...safeCurrentPreferences,
+        selectedDegree: degree
+      };
+
+      // Update preferences in the database
+      updateUserPreferences(userId, updatedPreferences).catch(error => {
+        console.error('Error saving degree preference:', error);
       });
+    }).catch(error => {
+      console.error('Error getting current preferences:', error);
+    });
     }
   };
 

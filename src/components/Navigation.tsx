@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
-// import { UserButton } from '@clerk/clerk-react';
-import logo from '../assets/logos/Illinois Full Color Logo.png';
 import { UserButton } from '@clerk/clerk-react';
+import logo from '../assets/logos/ccme-favicon.svg';
 
 interface NavItem {
   name: string;
@@ -20,41 +19,74 @@ const Navigation = () => {
 
   const isCurrentPath = (path: string) => {
     if (path === '/' && location.pathname === '/') return true;
-    if (path !== '/' && location.pathname.startsWith(path)) return true;
+
+    if (
+      path !== '/' &&
+      location.pathname.startsWith(path)
+    ) {
+      return true;
+    }
+
     return false;
   };
 
   return (
+    // Be mindful of where you place your logo, if its inside of a loop it will appear multiple times
     <>
       {/* Desktop Navigation */}
       <nav className="hidden lg:flex fixed top-0 left-0 right-0 h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 z-10">
         <div className="max-w-[1600px] w-full mx-auto px-6 flex items-center justify-between">
-          <div className="flex items-center space-x-8">
-            <img src={logo} alt="Illinois Logo" className="h-10" />
-            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-              IlliniPlan
-            </h1>
-            <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-8">
+            {/* Brand */}
+            <Link
+              to="/"
+              className="flex items-center gap-3"
+              aria-label="CCMe Planner home"
+            >
+              <img
+                src={logo}
+                alt=""
+                className="h-10 w-10"
+              />
+
+              <div className="leading-tight">
+                <p className="text-xl font-bold text-gray-900 dark:text-white">
+                  CCMe Planner
+                </p>
+
+                <p className="text-xs text-gray-500 dark:text-slate-400">
+                  By Students. For Students.
+                </p>
+              </div>
+            </Link>
+
+            {/* Desktop navigation links */}
+            <div className="flex items-center gap-3">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-4 py-2 rounded-lg transition-colors duration-200 ${
+                  className={`flex items-center gap-2 rounded-lg px-4 py-2 transition-colors duration-200 ${
                     isCurrentPath(item.path)
-                      ? 'bg-primary/10 text-primary dark:text-primary'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      ? 'bg-primary/10 text-primary'
+                      : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
                   }`}
                 >
-                  <span className="flex items-center space-x-2">
-                    <span>{item.icon}</span>
-                    <span>{item.name}</span>
+                  <span aria-hidden="true">
+                    {item.icon}
                   </span>
+
+                  <span>{item.name}</span>
                 </Link>
               ))}
             </div>
           </div>
+
           <div className="flex items-center">
-            <UserButton afterSignOutUrl="/sign-in" showName={true} />
+            <UserButton
+              afterSignOutUrl="/sign-in"
+              showName={true}
+            />
           </div>
         </div>
       </nav>
@@ -66,23 +98,33 @@ const Navigation = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`flex flex-col items-center justify-center py-2 rounded-lg transition-colors duration-200 ${
+              aria-current={
                 isCurrentPath(item.path)
-                  ? 'bg-primary/10 text-primary dark:text-primary'
+                  ? 'page'
+                  : undefined
+              }
+              className={`flex flex-col items-center justify-center rounded-lg py-2 transition-colors duration-200 ${
+                isCurrentPath(item.path)
+                  ? 'bg-primary/10 text-primary'
                   : 'text-gray-600 dark:text-gray-400'
               }`}
             >
-              <span className="text-xl mb-1">{item.icon}</span>
-              <span className="text-xs">{item.name}</span>
+              <span
+                className="mb-1 text-xl"
+                aria-hidden="true"
+              >
+                {item.icon}
+              </span>
+
+              <span className="text-xs">
+                {item.name}
+              </span>
             </Link>
           ))}
-          {/* <div className="flex items-center">
-            <UserButton afterSignOutUrl="/sign-in" />
-          </div> */}
         </div>
       </nav>
     </>
   );
-}
+};
 
-export default Navigation; 
+export default Navigation;
